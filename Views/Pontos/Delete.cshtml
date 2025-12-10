@@ -1,0 +1,39 @@
+﻿@model EiMoto.Models.Ponto
+
+@{
+	ViewData["Title"] = "Excluir";
+}
+<body style="background-color: #fcf2ff" class="fonte-principal">
+	<h1 class="fonte-principal text-primary" style="margin-top:30px">Excluir Ponto</h1>
+
+	<h3 class="text-secondary">Tem certeza que deseja excluir?</h3>
+	<div class="text-secondary">
+		<hr />
+		<dl class="row">
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.Bairro)
+			</dt>
+			<dd class="col-sm-10 text-secondary-emphasis">
+				@Html.DisplayFor(model => model.Bairro)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.Latitude)
+			</dt>
+			<dd class="col-sm-10 text-secondary-emphasis">
+				@Html.DisplayFor(model => model.Latitude)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.Longitude)
+			</dt>
+			<dd class="col-sm-10 text-secondary-emphasis">
+				@Html.DisplayFor(model => model.Longitude)
+			</dd>
+		</dl>
+
+		<form asp-action="Delete">
+			<input type="hidden" asp-for="Id" />
+			<input type="submit" value="Excluir" class="btn btn-danger botao-redondo" style="margin-top:15px" />
+			<a asp-action="Index" class="btn btn-success botao-redondo" style="margin-top:15px">Voltar</a>
+		</form>
+	</div>
+</body>

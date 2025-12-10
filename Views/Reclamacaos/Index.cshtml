@@ -1,0 +1,54 @@
+﻿@model IEnumerable<EiMoto.Models.Reclamacao>
+
+@{
+	ViewData["Title"] = "Index";
+}
+<body style="background-color: #fcf2ff" class="fonte-principal">
+	<h1 class="fonte-principal text-primary" style="margin-top:30px">Reclamações</h1>
+
+	<p>
+		<a asp-action="Create" class="btn btn-secondary">Adicionar Reclamação</a>
+	</p>
+	<table class="table table-hover">
+		<thead>
+			<tr class="table table-primary">
+				<th class="text-secondary">
+					@Html.DisplayNameFor(model => model.Assunto)
+				</th>
+				<th class="text-secondary">
+					@Html.DisplayNameFor(model => model.Descricao)
+				</th>
+				<th class="text-secondary">
+					@Html.DisplayNameFor(model => model.Data)
+				</th>
+				<th class="text-secondary">
+					@Html.DisplayNameFor(model => model.Usuario)
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr class="table table-secondary">
+					<td class="text-primary">
+						@Html.DisplayFor(modelItem => item.Assunto)
+					</td>
+					<td class="text-primary">
+						@Html.DisplayFor(modelItem => item.Descricao)
+					</td>
+					<td class="text-primary">
+						@Html.DisplayFor(modelItem => item.Data)
+					</td>
+					<td class="text-primary">
+						@item.Usuario?.Nome
+					</td>
+					<td class="text-primary">
+						<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning botao-redondo">Editar</a>
+						<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger botao-redondo">Excluir</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</body>
